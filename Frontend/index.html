@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBDOZ — Недвижимость Узбекистана</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+</head>
+<body>
+
+<header class="hero" style="position:relative">
+  <div class="lang-switcher" id="lang-switcher"></div>
+  <div class="hero-content">
+    <h1>🏠 UBDOZ</h1>
+    <p>Поиск недвижимости в Узбекистане</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Квартира в Ташкенте до $80,000..." onkeydown="if(event.key==='Enter')searchListings()">
+      <button onclick="searchListings()">Найти</button>
+    </div>
+    <div class="filters">
+      <select id="propertyType">
+        <option value="">Тип объекта</option>
+        <option value="apartment">Квартира</option>
+        <option value="house">Дом</option>
+        <option value="villa">Вилла</option>
+        <option value="commercial">Коммерция</option>
+        <option value="land">Участок</option>
+        <option value="newbuild">Новострой</option>
+      </select>
+      <select id="listingType">
+        <option value="">Тип сделки</option>
+        <option value="sale">Продажа</option>
+        <option value="rent">Аренда</option>
+      </select>
+      <input type="number" id="priceMin" placeholder="Цена от $" style="width:130px">
+      <input type="number" id="priceMax" placeholder="до $" style="width:130px">
+      <input type="number" id="bedroomsMin" placeholder="Комнат от" style="width:120px">
+      <select id="sortBy">
+        <option value="created_at_desc">Новые</option>
+        <option value="price_asc">Дешевле</option>
+        <option value="price_desc">Дороже</option>
+        <option value="area_desc">Больше площадь</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="results">
+  <div class="results-header">
+    <h2 id="resultsTitle">Объявления</h2>
+    <span id="resultsCount" class="results-count"></span>
+  </div>
+  <div id="status" class="status">Загрузка...</div>
+  <div id="grid" class="grid"></div>
+  <div id="pagination" class="pagination"></div>
+</main>
+
+<!-- Modal -->
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>UBDOZ Dev — тестовый портал недвижимости Узбекистана</p>
+  <p class="footer-links">
+    API: <a href="https://api.ubdoz.unilayer.solutions/health" target="_blank">api.ubdoz.unilayer.solutions</a>
+  </p>
+</footer>
+
+<div id="apiStatus" class="api-status"></div>
+
+<script src="js/i18n.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA2E4EsPWp1tfS2isORQtCduUbsZXjaFP8&libraries=geocoding"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
