@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UBDOZ — Недвижимость Узбекистана</title>
+<title>UBDOZ</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
 </head>
@@ -13,34 +13,34 @@
   <div class="lang-switcher" id="lang-switcher"></div>
   <div class="hero-content">
     <h1>🏠 UBDOZ</h1>
-    <p>Поиск недвижимости в Узбекистане</p>
+    <p data-t="app_tagline"></p>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Квартира в Ташкенте до $80,000..." onkeydown="if(event.key==='Enter')searchListings()">
-      <button onclick="searchListings()">Найти</button>
+      <input type="text" id="searchInput" data-t-placeholder="search_placeholder" onkeydown="if(event.key==='Enter')searchListings()">
+      <button onclick="searchListings()" data-t="btn_search"></button>
     </div>
     <div class="filters">
       <select id="propertyType">
-        <option value="">Тип объекта</option>
-        <option value="apartment">Квартира</option>
-        <option value="house">Дом</option>
-        <option value="villa">Вилла</option>
-        <option value="commercial">Коммерция</option>
-        <option value="land">Участок</option>
-        <option value="newbuild">Новострой</option>
+        <option value="" data-t="property_type"></option>
+        <option value="apartment" data-t="apartment"></option>
+        <option value="house" data-t="house"></option>
+        <option value="villa" data-t="villa"></option>
+        <option value="commercial" data-t="commercial"></option>
+        <option value="land" data-t="land"></option>
+        <option value="newbuild" data-t="newbuild"></option>
       </select>
       <select id="listingType">
-        <option value="">Тип сделки</option>
-        <option value="sale">Продажа</option>
-        <option value="rent">Аренда</option>
+        <option value="" data-t="deal_type"></option>
+        <option value="sale" data-t="sale"></option>
+        <option value="rent" data-t="rent"></option>
       </select>
-      <input type="number" id="priceMin" placeholder="Цена от $" style="width:130px">
-      <input type="number" id="priceMax" placeholder="до $" style="width:130px">
-      <input type="number" id="bedroomsMin" placeholder="Комнат от" style="width:120px">
+      <input type="number" id="priceMin" data-t-placeholder="price_from" style="width:130px">
+      <input type="number" id="priceMax" data-t-placeholder="price_to" style="width:130px">
+      <input type="number" id="bedroomsMin" data-t-placeholder="rooms_from" style="width:120px">
       <select id="sortBy">
-        <option value="created_at_desc">Новые</option>
-        <option value="price_asc">Дешевле</option>
-        <option value="price_desc">Дороже</option>
-        <option value="area_desc">Больше площадь</option>
+        <option value="created_at_desc" data-t="sort_new"></option>
+        <option value="price_asc" data-t="sort_cheap"></option>
+        <option value="price_desc" data-t="sort_expensive"></option>
+        <option value="area_desc" data-t="sort_area"></option>
       </select>
     </div>
   </div>
@@ -48,15 +48,14 @@
 
 <main class="results">
   <div class="results-header">
-    <h2 id="resultsTitle">Объявления</h2>
+    <h2 id="resultsTitle" data-t="results"></h2>
     <span id="resultsCount" class="results-count"></span>
   </div>
-  <div id="status" class="status">Загрузка...</div>
+  <div id="status" class="status" data-t="loading"></div>
   <div id="grid" class="grid"></div>
   <div id="pagination" class="pagination"></div>
 </main>
 
-<!-- Modal -->
 <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()">&times;</button>
@@ -65,10 +64,8 @@
 </div>
 
 <footer class="footer">
-  <p>UBDOZ Dev — тестовый портал недвижимости Узбекистана</p>
-  <p class="footer-links">
-    API: <a href="https://api.ubdoz.unilayer.solutions/health" target="_blank">api.ubdoz.unilayer.solutions</a>
-  </p>
+  <p data-t="footer"></p>
+  <p class="footer-links">API: <a href="https://api.ubdoz.unilayer.solutions/health" target="_blank">api.ubdoz.unilayer.solutions</a></p>
 </footer>
 
 <div id="apiStatus" class="api-status"></div>

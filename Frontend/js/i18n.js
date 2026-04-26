@@ -1,306 +1,208 @@
-/* ============================================================
-   UBDOZ i18n — UI translations
-   Languages: ru, uz, en, tg
-   Usage: t('key') returns translated string
-   ============================================================ */
-
-const TRANSLATIONS = {
-  // ============================================================
-  // COMMON
-  // ============================================================
-  'app.name': { ru:'UBDOZ', uz:'UBDOZ', en:'UBDOZ', tg:'UBDOZ' },
-  'app.tagline': { ru:'Поиск недвижимости в Узбекистане', uz:'Oʻzbekistonda koʻchmas mulk qidirish', en:'Real Estate Search in Uzbekistan', tg:'Ҷустуҷӯи амволи ғайриманқул дар Ӯзбекистон' },
-  'btn.save': { ru:'Сохранить', uz:'Saqlash', en:'Save', tg:'Нигоҳ доштан' },
-  'btn.cancel': { ru:'Отмена', uz:'Bekor qilish', en:'Cancel', tg:'Бекор кардан' },
-  'btn.delete': { ru:'Удалить', uz:'Oʻchirish', en:'Delete', tg:'Нест кардан' },
-  'btn.edit': { ru:'Редактировать', uz:'Tahrirlash', en:'Edit', tg:'Таҳрир кардан' },
-  'btn.back': { ru:'Назад', uz:'Orqaga', en:'Back', tg:'Бозгашт' },
-  'btn.next': { ru:'Далее', uz:'Keyingi', en:'Next', tg:'Навбатӣ' },
-  'btn.close': { ru:'Закрыть', uz:'Yopish', en:'Close', tg:'Пӯшидан' },
-  'btn.search': { ru:'Найти', uz:'Qidirish', en:'Search', tg:'Ҷустуҷӯ' },
-  'btn.upload': { ru:'Загрузить', uz:'Yuklash', en:'Upload', tg:'Боргузорӣ' },
-  'btn.publish': { ru:'Опубликовать', uz:'Eʼlon qilish', en:'Publish', tg:'Нашр кардан' },
-  'loading': { ru:'Загрузка...', uz:'Yuklanmoqda...', en:'Loading...', tg:'Боргузорӣ...' },
-  'error': { ru:'Ошибка', uz:'Xatolik', en:'Error', tg:'Хатогӣ' },
-  'not_found': { ru:'Не найдено', uz:'Topilmadi', en:'Not found', tg:'Ёфт нашуд' },
-  'yes': { ru:'Да', uz:'Ha', en:'Yes', tg:'Ҳа' },
-  'no': { ru:'Нет', uz:'Yoʻq', en:'No', tg:'Не' },
-
-  // ============================================================
-  // AUTH
-  // ============================================================
-  'auth.login': { ru:'Войти', uz:'Kirish', en:'Sign In', tg:'Даромадан' },
-  'auth.login_title': { ru:'Вход в UBDOZ', uz:'UBDOZ ga kirish', en:'Sign In to UBDOZ', tg:'Ворид шудан ба UBDOZ' },
-  'auth.register': { ru:'Зарегистрироваться', uz:'Roʻyxatdan oʻtish', en:'Sign Up', tg:'Бақайдгирӣ' },
-  'auth.register_title': { ru:'Регистрация', uz:'Roʻyxatdan oʻtish', en:'Registration', tg:'Бақайдгирӣ' },
-  'auth.email': { ru:'Email', uz:'Email', en:'Email', tg:'Email' },
-  'auth.password': { ru:'Пароль', uz:'Parol', en:'Password', tg:'Рамз' },
-  'auth.confirm_password': { ru:'Подтвердите пароль', uz:'Parolni tasdiqlang', en:'Confirm password', tg:'Тасдиқи рамз' },
-  'auth.name': { ru:'Имя', uz:'Ism', en:'Name', tg:'Ном' },
-  'auth.phone': { ru:'Телефон', uz:'Telefon', en:'Phone', tg:'Телефон' },
-  'auth.role': { ru:'Роль', uz:'Rol', en:'Role', tg:'Нақш' },
-  'auth.no_account': { ru:'Нет аккаунта?', uz:'Akkaunt yoʻqmi?', en:'No account?', tg:'Аккаунт надоред?' },
-  'auth.has_account': { ru:'Уже есть аккаунт?', uz:'Akkauntingiz bormi?', en:'Already have an account?', tg:'Аккаунт доред?' },
-  'auth.forgot_password': { ru:'Забыли пароль?', uz:'Parolni unutdingizmi?', en:'Forgot password?', tg:'Рамзро фаромӯш кардед?' },
-  'auth.fill_all': { ru:'Заполните все поля', uz:'Barcha maydonlarni toʻldiring', en:'Fill in all fields', tg:'Ҳама майдонҳоро пур кунед' },
-  'auth.wrong_credentials': { ru:'Неверный email или пароль', uz:'Email yoki parol notoʻgʻri', en:'Invalid email or password', tg:'Email ё рамзи нодуруст' },
-  'auth.password_min': { ru:'Пароль минимум 8 символов', uz:'Parol kamida 8 belgi', en:'Password min 8 characters', tg:'Рамз ҳадди ақал 8 аломат' },
-  'auth.password_mismatch': { ru:'Пароли не совпадают', uz:'Parollar mos emas', en:'Passwords do not match', tg:'Рамзҳо мувофиқ нестанд' },
-  'auth.confirm_email': { ru:'Подтвердите email', uz:'Emailni tasdiqlang', en:'Confirm email', tg:'Emailро тасдиқ кунед' },
-  'auth.code_sent': { ru:'Код отправлен на', uz:'Kod yuborildi', en:'Code sent to', tg:'Рамз фиристода шуд ба' },
-  'auth.confirm_code': { ru:'Код подтверждения', uz:'Tasdiqlash kodi', en:'Confirmation code', tg:'Рамзи тасдиқ' },
-  'auth.confirm': { ru:'Подтвердить', uz:'Tasdiqlash', en:'Confirm', tg:'Тасдиқ кардан' },
-  'auth.hint': { ru:'Введите email и пароль вашего аккаунта UBDOZ', uz:'UBDOZ akkauntingiz email va parolini kiriting', en:'Enter your UBDOZ account email and password', tg:'Email ва рамзи аккаунти UBDOZ-и худро ворид кунед' },
-
-  // Roles
-  'role.buyer': { ru:'Покупатель', uz:'Xaridor', en:'Buyer', tg:'Харидор' },
-  'role.agent': { ru:'Агент', uz:'Agent', en:'Agent', tg:'Агент' },
-  'role.developer': { ru:'Застройщик', uz:'Quruvchi', en:'Developer', tg:'Созанда' },
-  'role.admin': { ru:'Админ', uz:'Admin', en:'Admin', tg:'Админ' },
-  'role.buyer_desc': { ru:'Покупатель — ищу недвижимость', uz:'Xaridor — koʻchmas mulk qidiraman', en:'Buyer — looking for property', tg:'Харидор — амволи ғайриманқул меҷӯям' },
-  'role.agent_desc': { ru:'Агент — размещаю объекты', uz:'Agent — eʼlon joylashtiraman', en:'Agent — posting listings', tg:'Агент — эълонҳо ҷойгир мекунам' },
-  'role.developer_desc': { ru:'Застройщик — продаю проекты', uz:'Quruvchi — loyihalarni sotaman', en:'Developer — selling projects', tg:'Созанда — лоиҳаҳо мефурӯшам' },
-
-  // ============================================================
-  // NAVIGATION / ADMIN SIDEBAR
-  // ============================================================
-  'nav.dashboard': { ru:'Дашборд', uz:'Boshqaruv paneli', en:'Dashboard', tg:'Панели идоракунӣ' },
-  'nav.moderation': { ru:'Модерация', uz:'Moderatsiya', en:'Moderation', tg:'Модератсия' },
-  'nav.users': { ru:'Пользователи', uz:'Foydalanuvchilar', en:'Users', tg:'Корбарон' },
-  'nav.listings': { ru:'Объекты', uz:'Obyektlar', en:'Listings', tg:'Объектҳо' },
-  'nav.add_listing': { ru:'Добавить объект', uz:'Obyekt qoʻshish', en:'Add Listing', tg:'Илова кардани объект' },
-  'nav.settings': { ru:'Настройки', uz:'Sozlamalar', en:'Settings', tg:'Танзимот' },
-  'nav.logout': { ru:'Выйти', uz:'Chiqish', en:'Logout', tg:'Баромадан' },
-
-  // ============================================================
-  // PROPERTY TYPES
-  // ============================================================
-  'type.apartment': { ru:'Квартира', uz:'Kvartira', en:'Apartment', tg:'Квартира' },
-  'type.house': { ru:'Дом', uz:'Uy', en:'House', tg:'Хона' },
-  'type.villa': { ru:'Вилла', uz:'Villa', en:'Villa', tg:'Вилла' },
-  'type.commercial': { ru:'Коммерческая', uz:'Tijorat', en:'Commercial', tg:'Тиҷоратӣ' },
-  'type.land': { ru:'Участок', uz:'Yer', en:'Land', tg:'Замин' },
-  'type.newbuild': { ru:'Новостройка', uz:'Yangi qurilish', en:'New Build', tg:'Бинои нав' },
-
-  // ============================================================
-  // LISTING TYPES
-  // ============================================================
-  'deal.sale': { ru:'Продажа', uz:'Sotish', en:'Sale', tg:'Фурӯш' },
-  'deal.rent': { ru:'Аренда', uz:'Ijara', en:'Rent', tg:'Иҷора' },
-
-  // ============================================================
-  // LISTING STATUSES
-  // ============================================================
-  'status.draft': { ru:'Черновик', uz:'Qoralama', en:'Draft', tg:'Лоиҳа' },
-  'status.moderation': { ru:'На модерации', uz:'Moderatsiyada', en:'In Review', tg:'Дар модератсия' },
-  'status.active': { ru:'Активно', uz:'Faol', en:'Active', tg:'Фаъол' },
-  'status.sold': { ru:'Продано', uz:'Sotilgan', en:'Sold', tg:'Фурӯхташуда' },
-  'status.archived': { ru:'Архив', uz:'Arxiv', en:'Archived', tg:'Архив' },
-  'status.rejected': { ru:'Отклонено', uz:'Rad etilgan', en:'Rejected', tg:'Радшуда' },
-
-  // ============================================================
-  // SEARCH / FILTERS
-  // ============================================================
-  'search.placeholder': { ru:'Квартира в Ташкенте до $80,000...', uz:'Toshkentda kvartira $80,000 gacha...', en:'Apartment in Tashkent under $80,000...', tg:'Квартира дар Тошканд то $80,000...' },
-  'search.type': { ru:'Тип объекта', uz:'Obyekt turi', en:'Property type', tg:'Навъи объект' },
-  'search.deal_type': { ru:'Тип сделки', uz:'Bitim turi', en:'Deal type', tg:'Навъи муомила' },
-  'search.price_from': { ru:'Цена от $', uz:'Narx $ dan', en:'Price from $', tg:'Нарх аз $' },
-  'search.price_to': { ru:'до $', uz:'gacha $', en:'to $', tg:'то $' },
-  'search.rooms_from': { ru:'Комнат от', uz:'Xona dan', en:'Rooms from', tg:'Хонаҳо аз' },
-  'search.sort_new': { ru:'Новые', uz:'Yangi', en:'Newest', tg:'Нав' },
-  'search.sort_cheap': { ru:'Дешевле', uz:'Arzon', en:'Cheapest', tg:'Арзон' },
-  'search.sort_expensive': { ru:'Дороже', uz:'Qimmat', en:'Most expensive', tg:'Қимат' },
-  'search.sort_area': { ru:'Больше площадь', uz:'Katta maydon', en:'Largest area', tg:'Масоҳати калон' },
-  'search.results': { ru:'Объявления', uz:'Eʼlonlar', en:'Listings', tg:'Эълонҳо' },
-  'search.found': { ru:'найдено', uz:'topildi', en:'found', tg:'ёфт шуд' },
-  'search.nothing': { ru:'Ничего не найдено. Попробуйте изменить фильтры.', uz:'Hech narsa topilmadi. Filtrlarni oʻzgartirib koʻring.', en:'Nothing found. Try changing filters.', tg:'Чизе ёфт нашуд. Филтрҳоро тағйир диҳед.' },
-  'search.ai_analyzing': { ru:'🤖 Анализирую запрос...', uz:'🤖 Soʻrov tahlil qilinmoqda...', en:'🤖 Analyzing query...', tg:'🤖 Таҳлили дархост...' },
-
-  // ============================================================
-  // LISTING DETAIL
-  // ============================================================
-  'detail.characteristics': { ru:'Характеристики', uz:'Xususiyatlar', en:'Characteristics', tg:'Хусусиятҳо' },
-  'detail.description': { ru:'Описание', uz:'Tavsif', en:'Description', tg:'Тавсиф' },
-  'detail.floor_plan': { ru:'Планировка', uz:'Rejalashtirish', en:'Floor Plan', tg:'Нақшаи ошёна' },
-  'detail.on_map': { ru:'На карте', uz:'Xaritada', en:'On Map', tg:'Дар харита' },
-  'detail.nearby': { ru:'Рядом', uz:'Yaqinida', en:'Nearby', tg:'Дар наздикӣ' },
-  'detail.tags': { ru:'Теги', uz:'Teglar', en:'Tags', tg:'Тегҳо' },
-  'detail.price_request': { ru:'Цена по запросу', uz:'Narx soʻrov boʻyicha', en:'Price on request', tg:'Нарх аз рӯи дархост' },
-  'detail.negotiable': { ru:'торг', uz:'savdo', en:'negotiable', tg:'савдо' },
-  'detail.rooms': { ru:'комн.', uz:'xona', en:'rooms', tg:'хона' },
-  'detail.floor': { ru:'эт.', uz:'qavat', en:'fl.', tg:'ошёна' },
-
-  // Property attributes
-  'attr.type': { ru:'Тип', uz:'Turi', en:'Type', tg:'Навъ' },
-  'attr.deal': { ru:'Сделка', uz:'Bitim', en:'Deal', tg:'Муомила' },
-  'attr.rooms': { ru:'Комнаты', uz:'Xonalar', en:'Rooms', tg:'Хонаҳо' },
-  'attr.bathrooms': { ru:'Ванные', uz:'Hammom', en:'Bathrooms', tg:'Ҳаммом' },
-  'attr.area_total': { ru:'Площадь общ.', uz:'Umumiy maydon', en:'Total area', tg:'Масоҳати умумӣ' },
-  'attr.area_living': { ru:'Площадь жил.', uz:'Yashash maydoni', en:'Living area', tg:'Масоҳати зистӣ' },
-  'attr.area_kitchen': { ru:'Кухня', uz:'Oshxona', en:'Kitchen', tg:'Ошхона' },
-  'attr.floor': { ru:'Этаж', uz:'Qavat', en:'Floor', tg:'Ошёна' },
-  'attr.building_type': { ru:'Тип дома', uz:'Uy turi', en:'Building type', tg:'Навъи бино' },
-  'attr.condition': { ru:'Состояние', uz:'Holati', en:'Condition', tg:'Ҳолат' },
-  'attr.finish': { ru:'Отделка', uz:'Pardozlash', en:'Finish', tg:'Пардоз' },
-  'attr.heating': { ru:'Отопление', uz:'Isitish', en:'Heating', tg:'Гармкунӣ' },
-  'attr.year_built': { ru:'Год постройки', uz:'Qurilgan yili', en:'Year built', tg:'Соли сохтмон' },
-  'attr.ceiling': { ru:'Потолки', uz:'Shiftlar', en:'Ceilings', tg:'Шифтҳо' },
-  'attr.elevator': { ru:'Лифт', uz:'Lift', en:'Elevator', tg:'Лифт' },
-  'attr.parking': { ru:'Парковка', uz:'Avtoturargoh', en:'Parking', tg:'Паркинг' },
-  'attr.furniture': { ru:'Мебель', uz:'Mebel', en:'Furniture', tg:'Мебел' },
-
-  // Building types
-  'building.monolith': { ru:'Монолит', uz:'Monolit', en:'Monolith', tg:'Монолит' },
-  'building.panel': { ru:'Панель', uz:'Panel', en:'Panel', tg:'Панел' },
-  'building.brick': { ru:'Кирпич', uz:'Gʻisht', en:'Brick', tg:'Хишт' },
-  'building.frame': { ru:'Каркас', uz:'Karkasli', en:'Frame', tg:'Каркас' },
-
-  // Condition types
-  'condition.new': { ru:'Новое', uz:'Yangi', en:'New', tg:'Нав' },
-  'condition.renovated': { ru:'С ремонтом', uz:'Taʼmirlangan', en:'Renovated', tg:'Таъмиршуда' },
-  'condition.good': { ru:'Хорошее', uz:'Yaxshi', en:'Good', tg:'Хуб' },
-  'condition.needs_repair': { ru:'Треб. ремонт', uz:'Taʼmir talab', en:'Needs repair', tg:'Таъмир лозим' },
-  'condition.shell': { ru:'Черновая', uz:'Qora pardoz', en:'Shell', tg:'Бепардоз' },
-
-  // Heating
-  'heating.central': { ru:'Центральное', uz:'Markaziy', en:'Central', tg:'Марказӣ' },
-  'heating.autonomous': { ru:'Автономное', uz:'Avtonom', en:'Autonomous', tg:'Мустақил' },
-  'heating.electric': { ru:'Электрическое', uz:'Elektr', en:'Electric', tg:'Барқӣ' },
-  'heating.none': { ru:'Нет', uz:'Yoʻq', en:'None', tg:'Нест' },
-
-  // ============================================================
-  // DASHBOARD
-  // ============================================================
-  'dash.on_moderation': { ru:'На модерации', uz:'Moderatsiyada', en:'In Review', tg:'Дар модератсия' },
-  'dash.active_listings': { ru:'Активных', uz:'Faol', en:'Active', tg:'Фаъол' },
-  'dash.total_users': { ru:'Пользователей', uz:'Foydalanuvchilar', en:'Users', tg:'Корбарон' },
-  'dash.total_listings': { ru:'Всего объектов', uz:'Jami obyektlar', en:'Total listings', tg:'Ҳамаи объектҳо' },
-  'dash.by_roles': { ru:'По ролям', uz:'Rollar boʻyicha', en:'By roles', tg:'Аз рӯи нақшҳо' },
-  'dash.by_status': { ru:'По статусам', uz:'Statuslar boʻyicha', en:'By statuses', tg:'Аз рӯи вазъиятҳо' },
-  'dash.recent': { ru:'Последние', uz:'Soʻnggi', en:'Recent', tg:'Охирин' },
-  'dash.no_listings': { ru:'Нет объектов', uz:'Obyektlar yoʻq', en:'No listings', tg:'Объектҳо нест' },
-
-  // ============================================================
-  // MODERATION
-  // ============================================================
-  'mod.approve': { ru:'Одобрить', uz:'Tasdiqlash', en:'Approve', tg:'Тасдиқ кардан' },
-  'mod.reject': { ru:'Отклонить', uz:'Rad etish', en:'Reject', tg:'Рад кардан' },
-  'mod.reason': { ru:'Причина:', uz:'Sabab:', en:'Reason:', tg:'Сабаб:' },
-  'mod.all_clear': { ru:'Всё проверено!', uz:'Hammasi tekshirildi!', en:'All reviewed!', tg:'Ҳама тафтиш шуд!' },
-  'mod.awaiting': { ru:'ожидают проверки', uz:'tekshiruvda', en:'awaiting review', tg:'дар интизори тафтиш' },
-  'mod.similar': { ru:'Похожие объекты', uz:'Oʻxshash obyektlar', en:'Similar listings', tg:'Объектҳои монанд' },
-
-  // ============================================================
-  // WIZARD
-  // ============================================================
-  'wiz.add_listing': { ru:'Добавить объект', uz:'Obyekt qoʻshish', en:'Add Listing', tg:'Илова кардани объект' },
-  'wiz.step': { ru:'Шаг', uz:'Qadam', en:'Step', tg:'Қадам' },
-  'wiz.type': { ru:'Тип объекта', uz:'Obyekt turi', en:'Property Type', tg:'Навъи объект' },
-  'wiz.address': { ru:'Адрес', uz:'Manzil', en:'Address', tg:'Суроға' },
-  'wiz.specs': { ru:'Характеристики', uz:'Xususiyatlar', en:'Specifications', tg:'Хусусиятҳо' },
-  'wiz.amenities': { ru:'Удобства', uz:'Qulayliklar', en:'Amenities', tg:'Имконот' },
-  'wiz.media': { ru:'Медиа', uz:'Media', en:'Media', tg:'Медиа' },
-  'wiz.price': { ru:'Цена', uz:'Narx', en:'Price', tg:'Нарх' },
-  'wiz.deal_type': { ru:'Тип сделки', uz:'Bitim turi', en:'Deal Type', tg:'Навъи муомила' },
-  'wiz.city': { ru:'Город', uz:'Shahar', en:'City', tg:'Шаҳр' },
-  'wiz.district': { ru:'Район', uz:'Tuman', en:'District', tg:'Ноҳия' },
-  'wiz.street': { ru:'Улица', uz:'Koʻcha', en:'Street', tg:'Кӯча' },
-  'wiz.building': { ru:'Дом', uz:'Uy', en:'Building', tg:'Бино' },
-  'wiz.block': { ru:'Квартал', uz:'Mavze', en:'Block', tg:'Маҳалла' },
-  'wiz.complex': { ru:'ЖК', uz:'TK', en:'Complex', tg:'МК' },
-  'wiz.apartment': { ru:'Квартира', uz:'Kvartira', en:'Apartment', tg:'Квартира' },
-  'wiz.area': { ru:'Площадь, м²', uz:'Maydon, m²', en:'Area, m²', tg:'Масоҳат, м²' },
-  'wiz.living': { ru:'Жилая', uz:'Yashash', en:'Living', tg:'Зистӣ' },
-  'wiz.kitchen': { ru:'Кухня', uz:'Oshxona', en:'Kitchen', tg:'Ошхона' },
-  'wiz.rooms_count': { ru:'Комнат', uz:'Xonalar', en:'Rooms', tg:'Хонаҳо' },
-  'wiz.bedrooms': { ru:'Спален', uz:'Yotoqxonalar', en:'Bedrooms', tg:'Хобгоҳҳо' },
-  'wiz.bathrooms': { ru:'Санузлов', uz:'Hammomlar', en:'Bathrooms', tg:'Ҳаммомҳо' },
-  'wiz.floor': { ru:'Этаж', uz:'Qavat', en:'Floor', tg:'Ошёна' },
-  'wiz.floors_total': { ru:'Этажей', uz:'Qavatlar', en:'Floors', tg:'Ошёнаҳо' },
-  'wiz.year': { ru:'Год', uz:'Yil', en:'Year', tg:'Сол' },
-  'wiz.ceiling': { ru:'Потолки', uz:'Shiftlar', en:'Ceilings', tg:'Шифтҳо' },
-  'wiz.price_field': { ru:'Цена', uz:'Narx', en:'Price', tg:'Нарх' },
-  'wiz.currency': { ru:'Валюта', uz:'Valyuta', en:'Currency', tg:'Асъор' },
-  'wiz.negotiable': { ru:'Торг', uz:'Savdo', en:'Negotiable', tg:'Савдо' },
-  'wiz.contacts': { ru:'Контакты', uz:'Kontaktlar', en:'Contacts', tg:'Тамос' },
-  'wiz.preview': { ru:'Превью', uz:'Koʻrish', en:'Preview', tg:'Пешнамоиш' },
-  'wiz.fill_price_phone': { ru:'Укажите цену и телефон', uz:'Narx va telefonni kiriting', en:'Enter price and phone', tg:'Нарх ва телефонро ворид кунед' },
-  'wiz.published': { ru:'Объект отправлен на модерацию!', uz:'Obyekt moderatsiyaga yuborildi!', en:'Listing submitted for review!', tg:'Объект ба модератсия фиристода шуд!' },
-  'wiz.published_desc': { ru:'Вы получите уведомление на email о результате проверки.', uz:'Tekshiruv natijasi haqida email orqali xabar olasiz.', en:'You will receive an email notification about the review result.', tg:'Шумо дар бораи натиҷаи тафтиш тавассути email хабар мегиред.' },
-
-  // Amenities
-  'amenity.pool': { ru:'Бассейн', uz:'Basseyn', en:'Pool', tg:'Ҳавз' },
-  'amenity.gym': { ru:'Спортзал', uz:'Sport zal', en:'Gym', tg:'Толори варзиш' },
-  'amenity.playground': { ru:'Дет. площадка', uz:'Bolalar maydoni', en:'Playground', tg:'Майдонча' },
-  'amenity.parking': { ru:'Парковка', uz:'Avtoturargoh', en:'Parking', tg:'Паркинг' },
-  'amenity.concierge': { ru:'Консьерж', uz:'Konsyerj', en:'Concierge', tg:'Консерж' },
-  'amenity.security': { ru:'Охрана', uz:'Qoʻriqlash', en:'Security', tg:'Муҳофизат' },
-  'amenity.elevator': { ru:'Лифт', uz:'Lift', en:'Elevator', tg:'Лифт' },
-  'amenity.garden': { ru:'Двор/сад', uz:'Hovli/bogʻ', en:'Garden', tg:'Ҳавлӣ/боғ' },
-  'amenity.balcony': { ru:'Балкон', uz:'Balkon', en:'Balcony', tg:'Балкон' },
-  'amenity.ac': { ru:'Кондиционер', uz:'Konditsioner', en:'AC', tg:'Кондитсионер' },
-  'amenity.internet': { ru:'Интернет', uz:'Internet', en:'Internet', tg:'Интернет' },
-  'amenity.gas': { ru:'Газ', uz:'Gaz', en:'Gas', tg:'Газ' },
-
-  // ============================================================
-  // USERS TABLE
-  // ============================================================
-  'users.title': { ru:'Пользователи', uz:'Foydalanuvchilar', en:'Users', tg:'Корбарон' },
-  'users.search': { ru:'Поиск...', uz:'Qidirish...', en:'Search...', tg:'Ҷустуҷӯ...' },
-  'users.all': { ru:'Все', uz:'Hammasi', en:'All', tg:'Ҳама' },
-  'users.user': { ru:'Пользователь', uz:'Foydalanuvchi', en:'User', tg:'Корбар' },
-  'users.status': { ru:'Статус', uz:'Status', en:'Status', tg:'Вазъият' },
-  'users.date': { ru:'Дата', uz:'Sana', en:'Date', tg:'Сана' },
-  'users.verified': { ru:'Верифицирован', uz:'Tasdiqlangan', en:'Verified', tg:'Тасдиқшуда' },
-  'users.not_verified': { ru:'Не верифицирован', uz:'Tasdiqlanmagan', en:'Not verified', tg:'Тасдиқ нашуда' },
-  'users.blocked': { ru:'Заблокирован', uz:'Bloklangan', en:'Blocked', tg:'Блокшуда' },
-  'users.admin_only': { ru:'Доступ только для админов', uz:'Faqat adminlar uchun', en:'Admin access only', tg:'Танҳо барои админҳо' },
-
-  // ============================================================
-  // MEDIA
-  // ============================================================
-  'media.photos': { ru:'Фото и видео', uz:'Foto va video', en:'Photos & Videos', tg:'Фото ва видео' },
-  'media.floor_plan': { ru:'Планировка', uz:'Rejalashtirish', en:'Floor Plan', tg:'Нақшаи ошёна' },
-  'media.primary': { ru:'Главное', uz:'Asosiy', en:'Primary', tg:'Асосӣ' },
-  'media.paste_hint': { ru:'Ctrl+V — вставить из буфера', uz:'Ctrl+V — buferdan joylashtirish', en:'Ctrl+V — paste from clipboard', tg:'Ctrl+V — аз буфер гузоштан' },
-  'media.not_uploaded': { ru:'Не загружена', uz:'Yuklanmagan', en:'Not uploaded', tg:'Боргузорӣ нашудааст' },
-  'media.replace': { ru:'Заменить', uz:'Almashtirish', en:'Replace', tg:'Иваз кардан' },
-  'media.set_primary': { ru:'Сделать главным', uz:'Asosiy qilish', en:'Set as primary', tg:'Асосӣ кардан' },
-  'media.delete_confirm': { ru:'Удалить фото?', uz:'Fotoni oʻchirish?', en:'Delete photo?', tg:'Фотосуратро нест кардан?' },
-
-  // ============================================================
-  // FOOTER
-  // ============================================================
-  'footer.text': { ru:'UBDOZ Dev — тестовый портал недвижимости Узбекистана', uz:'UBDOZ Dev — Oʻzbekiston koʻchmas mulk test portali', en:'UBDOZ Dev — test real estate portal of Uzbekistan', tg:'UBDOZ Dev — портали санҷишии амволи ғайриманқули Ӯзбекистон' },
+/* UBDOZ i18n — [ru, uz, en, tg] */
+const T={
+// Common
+app_tagline:      ['Поиск недвижимости в Узбекистане','Oʻzbekistonda koʻchmas mulk qidirish','Real Estate Search in Uzbekistan','Ҷустуҷӯи амволи ғайриманқул дар Ӯзбекистон'],
+login:            ['Войти','Kirish','Sign In','Даромадан'],
+login_title:      ['Вход в UBDOZ','UBDOZga kirish','Sign In to UBDOZ','Ворид ба UBDOZ'],
+register:         ['Зарегистрироваться','Roʻyxatdan oʻtish','Sign Up','Бақайдгирӣ'],
+register_title:   ['Регистрация','Roʻyxatdan oʻtish','Registration','Бақайдгирӣ'],
+email:            ['Email','Email','Email','Email'],
+password:         ['Пароль','Parol','Password','Рамз'],
+confirm_pass:     ['Подтвердите пароль','Parolni tasdiqlang','Confirm password','Тасдиқи рамз'],
+name:             ['Имя','Ism','Name','Ном'],
+phone:            ['Телефон','Telefon','Phone','Телефон'],
+role:             ['Роль','Rol','Role','Нақш'],
+no_account:       ['Нет аккаунта?','Akkaunt yoʻqmi?','No account?','Аккаунт надоред?'],
+has_account:      ['Уже есть аккаунт?','Akkauntingiz bormi?','Have an account?','Аккаунт доред?'],
+hint:             ['Введите email и пароль аккаунта UBDOZ','UBDOZ email va parolini kiriting','Enter your UBDOZ credentials','Email ва рамзи UBDOZ-ро ворид кунед'],
+fill_all:         ['Заполните все поля','Barcha maydonlarni toʻldiring','Fill all fields','Ҳама майдонҳоро пур кунед'],
+wrong_creds:      ['Неверный email или пароль','Email yoki parol notoʻgʻri','Wrong email or password','Email ё рамзи нодуруст'],
+pass_min8:        ['Пароль минимум 8 символов','Parol kamida 8 belgi','Password min 8 characters','Рамз ҳадди ақал 8 аломат'],
+pass_mismatch:    ['Пароли не совпадают','Parollar mos emas','Passwords don\'t match','Рамзҳо мувофиқ нестанд'],
+confirm_email:    ['Подтвердите email','Emailni tasdiqlang','Confirm email','Emailро тасдиқ кунед'],
+code_sent:        ['Код отправлен на','Kod yuborildi:','Code sent to','Рамз фиристода шуд ба'],
+enter_code:       ['Код подтверждения','Tasdiqlash kodi','Confirmation code','Рамзи тасдиқ'],
+confirm:          ['Подтвердить','Tasdiqlash','Confirm','Тасдиқ'],
+logging_in:       ['Вход...','Kirish...','Signing in...','Даромадан...'],
+creating:         ['Создание...','Yaratilmoqda...','Creating...','Эҷод мешавад...'],
+sdk_missing:      ['SDK не загружен','SDK yuklanmagan','SDK not loaded','SDK бор нашуд'],
+email_not_confirmed:['Email не подтверждён','Email tasdiqlanmagan','Email not confirmed','Email тасдиқ нашуд'],
+user_not_found:   ['Пользователь не найден','Foydalanuvchi topilmadi','User not found','Корбар ёфт нашуд'],
+change_password:  ['Нужна смена пароля','Parolni oʻzgartirish kerak','Password change required','Тағйири рамз лозим'],
+email_exists:     ['Email уже зарегистрирован','Bu email roʻyxatdan oʻtgan','Email already registered','Email аллакай сабтшуда'],
+back_to_login:    ['К входу','Kirishga','To login','Ба даромадгоҳ'],
+// Roles
+buyer:            ['Покупатель','Xaridor','Buyer','Харидор'],
+agent:            ['Агент','Agent','Agent','Агент'],
+developer:        ['Застройщик','Quruvchi','Developer','Созанда'],
+admin:            ['Админ','Admin','Admin','Админ'],
+buyer_desc:       ['Покупатель — ищу недвижимость','Xaridor — mulk qidiraman','Buyer — looking for property','Харидор — амвол меҷӯям'],
+agent_desc:       ['Агент — размещаю объекты','Agent — eʼlon joylashtiraman','Agent — posting listings','Агент — эълон мегузорам'],
+developer_desc:   ['Застройщик — продаю проекты','Quruvchi — loyihalar sotaman','Developer — selling projects','Созанда — лоиҳа мефурӯшам'],
+// Nav
+dashboard:        ['Дашборд','Boshqaruv paneli','Dashboard','Панели идора'],
+moderation:       ['Модерация','Moderatsiya','Moderation','Модератсия'],
+users:            ['Пользователи','Foydalanuvchilar','Users','Корбарон'],
+listings:         ['Объекты','Obyektlar','Listings','Объектҳо'],
+add_listing:      ['Добавить объект','Obyekt qoʻshish','Add Listing','Илова кардан'],
+settings:         ['Настройки','Sozlamalar','Settings','Танзимот'],
+logout:           ['Выйти','Chiqish','Logout','Баромадан'],
+// Property types
+apartment:        ['Квартира','Kvartira','Apartment','Квартира'],
+house:            ['Дом','Uy','House','Хона'],
+villa:            ['Вилла','Villa','Villa','Вилла'],
+commercial:       ['Коммерческая','Tijorat','Commercial','Тиҷоратӣ'],
+land:             ['Участок','Yer','Land','Замин'],
+newbuild:         ['Новостройка','Yangi qurilish','New Build','Бинои нав'],
+// Deals
+sale:             ['Продажа','Sotish','Sale','Фурӯш'],
+rent:             ['Аренда','Ijara','Rent','Иҷора'],
+// Statuses
+draft:            ['Черновик','Qoralama','Draft','Лоиҳа'],
+on_moderation:    ['На модерации','Moderatsiyada','In Review','Дар модератсия'],
+active:           ['Активно','Faol','Active','Фаъол'],
+sold:             ['Продано','Sotilgan','Sold','Фурӯхташуда'],
+archived:         ['Архив','Arxiv','Archived','Архив'],
+rejected:         ['Отклонено','Rad etilgan','Rejected','Радшуда'],
+// Search
+search_placeholder:['Квартира в Ташкенте до $80,000...','Toshkentda kvartira $80,000 gacha...','Apartment in Tashkent under $80,000...','Квартира дар Тошканд то $80,000...'],
+property_type:    ['Тип объекта','Obyekt turi','Property type','Навъи объект'],
+deal_type:        ['Тип сделки','Bitim turi','Deal type','Навъи муомила'],
+price_from:       ['Цена от $','Narxdan $','Price from $','Нарх аз $'],
+price_to:         ['до $','gacha $','to $','то $'],
+rooms_from:       ['Комнат от','Xonadan','Rooms from','Хонаҳо аз'],
+btn_search:       ['Найти','Qidirish','Search','Ҷустуҷӯ'],
+sort_new:         ['Новые','Yangi','Newest','Нав'],
+sort_cheap:       ['Дешевле','Arzon','Cheapest','Арзон'],
+sort_expensive:   ['Дороже','Qimmat','Expensive','Қимат'],
+sort_area:        ['Больше площадь','Katta maydon','Largest','Масоҳати калон'],
+results:          ['Объявления','Eʼlonlar','Listings','Эълонҳо'],
+found:            ['найдено','topildi','found','ёфт шуд'],
+nothing_found:    ['Ничего не найдено. Попробуйте изменить фильтры.','Hech narsa topilmadi.','Nothing found. Try different filters.','Чизе ёфт нашуд.'],
+ai_analyzing:     ['🤖 Анализирую запрос...','🤖 Tahlil qilinmoqda...','🤖 Analyzing...','🤖 Таҳлили дархост...'],
+// Detail
+characteristics:  ['Характеристики','Xususiyatlar','Characteristics','Хусусиятҳо'],
+description:      ['Описание','Tavsif','Description','Тавсиф'],
+floor_plan:       ['Планировка','Rejalashtirish','Floor Plan','Нақшаи ошёна'],
+on_map:           ['На карте','Xaritada','On Map','Дар харита'],
+nearby:           ['Рядом','Yaqinida','Nearby','Дар наздикӣ'],
+tags:             ['Теги','Teglar','Tags','Тегҳо'],
+price_request:    ['Цена по запросу','Narx soʻrov boʻyicha','Price on request','Нарх аз рӯи дархост'],
+negotiable:       ['торг','savdo','negotiable','савдо'],
+rooms:            ['комн.','xona','rooms','хона'],
+floor:            ['эт.','qavat','fl.','ошёна'],
+type:             ['Тип','Turi','Type','Навъ'],
+deal:             ['Сделка','Bitim','Deal','Муомила'],
+rooms_label:      ['Комнаты','Xonalar','Rooms','Хонаҳо'],
+bathrooms:        ['Ванные','Hammom','Bathrooms','Ҳаммом'],
+area_total:       ['Площадь общ.','Umumiy maydon','Total area','Масоҳати умумӣ'],
+area_living:      ['Площадь жил.','Yashash maydoni','Living area','Масоҳати зистӣ'],
+kitchen:          ['Кухня','Oshxona','Kitchen','Ошхона'],
+floor_label:      ['Этаж','Qavat','Floor','Ошёна'],
+building_type:    ['Тип дома','Uy turi','Building','Навъи бино'],
+condition:        ['Состояние','Holati','Condition','Ҳолат'],
+heating:          ['Отопление','Isitish','Heating','Гармкунӣ'],
+year_built:       ['Год постройки','Qurilgan yili','Year built','Соли сохтмон'],
+ceilings:         ['Потолки','Shiftlar','Ceilings','Шифтҳо'],
+elevator:         ['Лифт','Lift','Elevator','Лифт'],
+parking:          ['Парковка','Avtoturargoh','Parking','Паркинг'],
+furniture:        ['Мебель','Mebel','Furniture','Мебел'],
+monolith:         ['Монолит','Monolit','Monolith','Монолит'],
+panel:            ['Панель','Panel','Panel','Панел'],
+brick:            ['Кирпич','Gʻisht','Brick','Хишт'],
+frame:            ['Каркас','Karkasli','Frame','Каркас'],
+cond_new:         ['Новое','Yangi','New','Нав'],
+renovated:        ['С ремонтом','Taʼmirlangan','Renovated','Таъмиршуда'],
+good:             ['Хорошее','Yaxshi','Good','Хуб'],
+needs_repair:     ['Треб. ремонт','Taʼmir talab','Needs repair','Таъмир лозим'],
+shell:            ['Черновая','Qora pardoz','Shell','Бепардоз'],
+central:          ['Центральное','Markaziy','Central','Марказӣ'],
+autonomous:       ['Автономное','Avtonom','Autonomous','Мустақил'],
+electric:         ['Электрическое','Elektr','Electric','Барқӣ'],
+none:             ['Нет','Yoʻq','None','Нест'],
+// Amenities
+pool:['Бассейн','Basseyn','Pool','Ҳавз'],gym:['Спортзал','Sport zal','Gym','Толори варзиш'],playground:['Дет. площадка','Bolalar maydoni','Playground','Майдонча'],
+concierge:['Консьерж','Konsyerj','Concierge','Консерж'],security:['Охрана','Qoʻriqlash','Security','Муҳофизат'],
+garden:['Двор/сад','Hovli/bogʻ','Garden','Ҳавлӣ/боғ'],balcony:['Балкон','Balkon','Balcony','Балкон'],
+ac:['Кондиционер','Konditsioner','AC','Кондитсионер'],internet:['Интернет','Internet','Internet','Интернет'],gas:['Газ','Gaz','Gas','Газ'],
+// Dashboard
+on_mod:['На модерации','Moderatsiyada','In Review','Дар модератсия'],active_count:['Активных','Faol','Active','Фаъол'],
+total_users:['Пользователей','Foydalanuvchilar','Users','Корбарон'],total_listings:['Всего объектов','Jami obyektlar','Total','Ҳамаи объектҳо'],
+by_roles:['По ролям','Rollar boʻyicha','By roles','Аз рӯи нақш'],by_status:['По статусам','Statuslar boʻyicha','By statuses','Аз рӯи вазъият'],
+recent:['Последние','Soʻnggi','Recent','Охирин'],no_listings:['Нет объектов','Obyektlar yoʻq','No listings','Объектҳо нест'],
+// Moderation
+approve:['Одобрить','Tasdiqlash','Approve','Тасдиқ'],reject:['Отклонить','Rad etish','Reject','Рад'],
+reason:['Причина:','Sabab:','Reason:','Сабаб:'],all_clear:['Всё проверено!','Hammasi tekshirildi!','All clear!','Ҳама тафтиш шуд!'],
+awaiting:['ожидают проверки','tekshiruvda','awaiting review','дар интизор'],similar:['Похожие объекты','Oʻxshash obyektlar','Similar','Монанд'],
+// Wizard
+step:['Шаг','Qadam','Step','Қадам'],wiz_type:['Тип','Turi','Type','Навъ'],wiz_address:['Адрес','Manzil','Address','Суроға'],
+wiz_specs:['Характеристики','Xususiyatlar','Specs','Хусусият'],wiz_amenities:['Удобства','Qulayliklar','Amenities','Имконот'],
+wiz_media:['Медиа','Media','Media','Медиа'],wiz_price:['Цена','Narx','Price','Нарх'],
+city:['Город','Shahar','City','Шаҳр'],district:['Район','Tuman','District','Ноҳия'],street:['Улица','Koʻcha','Street','Кӯча'],
+building:['Дом','Uy','Building','Бино'],block:['Квартал','Mavze','Block','Маҳалла'],complex:['ЖК','TK','Complex','МК'],
+apt:['Квартира','Kvartira','Apartment','Квартира'],area:['Площадь, м²','Maydon, m²','Area, m²','Масоҳат, м²'],
+living:['Жилая','Yashash','Living','Зистӣ'],bedrooms:['Спален','Yotoqxonalar','Bedrooms','Хобгоҳ'],bath:['Санузлов','Hammomlar','Bathrooms','Ҳаммом'],
+floors_total:['Этажей','Qavatlar','Floors','Ошёнаҳо'],year:['Год','Yil','Year','Сол'],
+price_field:['Цена','Narx','Price','Нарх'],currency:['Валюта','Valyuta','Currency','Асъор'],
+contacts:['Контакты','Kontaktlar','Contacts','Тамос'],preview:['Превью','Koʻrish','Preview','Пешнамоиш'],
+publish:['Опубликовать','Eʼlon qilish','Publish','Нашр'],
+fill_price:['Укажите цену и телефон','Narx va telefonni kiriting','Enter price and phone','Нарх ва телефонро ворид кунед'],
+published:['Объект отправлен на модерацию!','Obyekt moderatsiyaga yuborildi!','Sent for review!','Ба модератсия фиристода шуд!'],
+published_desc:['Вы получите уведомление о результате.','Natija haqida xabar olasiz.','You\'ll be notified.','Шумо хабар мегиред.'],
+// Media
+photos:['Фото и видео','Foto va video','Photos & Videos','Фото ва видео'],primary:['Главное','Asosiy','Primary','Асосӣ'],
+paste_hint:['Ctrl+V — вставить из буфера','Ctrl+V — buferdan','Ctrl+V — paste','Ctrl+V — аз буфер'],
+not_uploaded:['Не загружена','Yuklanmagan','Not uploaded','Нашуда'],replace:['Заменить','Almashtirish','Replace','Иваз'],
+set_primary:['Сделать главным','Asosiy qilish','Set primary','Асосӣ кардан'],
+delete_confirm:['Удалить фото?','Oʻchirish?','Delete?','Нест кардан?'],
+choose_files:['Выбрать файлы','Fayllar tanlash','Choose files','Интихоб'],
+upload:['Загрузить','Yuklash','Upload','Боргузорӣ'],uploaded:['загружено','yuklandi','uploaded','боргузорӣ шуд'],
+errors:['ошибок','xatolar','errors','хатогӣ'],uploading:['Загрузка','Yuklanmoqda','Uploading','Боргузорӣ'],
+// Users
+search:['Поиск...','Qidirish...','Search...','Ҷустуҷӯ...'],all:['Все','Hammasi','All','Ҳама'],
+user:['Пользователь','Foydalanuvchi','User','Корбар'],status:['Статус','Status','Status','Вазъият'],
+date:['Дата','Sana','Date','Сана'],verified:['Верифицирован','Tasdiqlangan','Verified','Тасдиқшуда'],
+blocked:['Заблокирован','Bloklangan','Blocked','Блокшуда'],admin_only:['Только для админов','Faqat adminlar','Admin only','Танҳо админ'],
+editing:['Редактирование','Tahrirlash','Editing','Таҳрир'],
+save:['Сохранить','Saqlash','Save','Нигоҳ доштан'],cancel:['Отмена','Bekor','Cancel','Бекор'],
+back:['Назад','Orqaga','Back','Бозгашт'],next:['Далее','Keyingi','Next','Навбатӣ'],
+loading:['Загрузка...','Yuklanmoqda...','Loading...','Боргузорӣ...'],error:['Ошибка','Xatolik','Error','Хатогӣ'],
+yes:['Да','Ha','Yes','Ҳа'],no:['Нет','Yoʻq','No','Не'],
+// Settings
+ai_providers:['AI-провайдеры','AI-provayderlar','AI Providers','AI-провайдерҳо'],system:['Система','Tizim','System','Система'],
+current_user:['Пользователь','Foydalanuvchi','User','Корбар'],
+// Misc
+media_after_save:['Фото загружаются после сохранения объекта.','Foto saqlashdan keyin yuklanadi.','Photos uploaded after saving.','Фото пас аз нигоҳдорӣ.'],
+media_formats:['JPEG, PNG, WebP, MP4. До 20 файлов.','JPEG, PNG, WebP, MP4. 20 tagacha.','JPEG, PNG, WebP, MP4. Up to 20.','JPEG, PNG, WebP, MP4. То 20.'],
+listing_created:['Объект создан. Загрузите фото.','Obyekt yaratildi. Foto yuklang.','Created. Upload photos.','Сохта шуд. Фото боргузорӣ кунед.'],
+ai_assistant:['AI-ассистент','AI-yordamchi','AI Assistant','AI-ёрдамчӣ'],
+describe_obj:['Опишите объект...','Obyektni tasvirlang...','Describe property...','Тавсиф кунед...'],
+footer:['UBDOZ — портал недвижимости Узбекистана','UBDOZ — Oʻzbekiston koʻchmas mulk portali','UBDOZ — Uzbekistan Real Estate','UBDOZ — амволи ғайриманқули Ӯзбекистон'],
 };
 
-// ============================================================
-// LANGUAGE ENGINE
-// ============================================================
-let currentLang = localStorage.getItem('ubdoz_lang') || 'ru';
+const LANGS=['ru','uz','en','tg'];
+let currentLang=localStorage.getItem('ubdoz_lang')||'ru';
 
-function t(key, fallback) {
-  const entry = TRANSLATIONS[key];
-  if (!entry) return fallback || key;
-  return entry[currentLang] || entry['ru'] || fallback || key;
+function t(key){const e=T[key];if(!e)return key;const i=LANGS.indexOf(currentLang);return e[i>=0?i:0]||e[0]||key}
+
+function setLang(lang){
+  currentLang=lang;localStorage.setItem('ubdoz_lang',lang);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  applyTranslations();
+  document.dispatchEvent(new CustomEvent('langchange',{detail:{lang}}));
 }
+function getLang(){return currentLang}
+function renderLangSwitcher(){return LANGS.map(l=>`<button class="lang-btn ${currentLang===l?'active':''}" data-lang="${l}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('')}
 
-function setLang(lang) {
-  currentLang = lang;
-  localStorage.setItem('ubdoz_lang', lang);
-  // Update lang switcher UI
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
+// Apply translations to all DOM elements with data-t / data-t-placeholder
+function applyTranslations(){
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const key=el.getAttribute('data-t');
+    const val=t(key);
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=val;
+    else el.textContent=val;
   });
-  // Dispatch event for pages to re-render
-  document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
-}
-
-function getLang() { return currentLang; }
-
-// Language switcher HTML (insert into header)
-function renderLangSwitcher() {
-  return ['ru','uz','en','tg'].map(l =>
-    `<button class="lang-btn ${currentLang===l?'active':''}" data-lang="${l}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`
-  ).join('');
+  document.querySelectorAll('[data-t-placeholder]').forEach(el=>{
+    el.placeholder=t(el.getAttribute('data-t-placeholder'));
+  });
 }

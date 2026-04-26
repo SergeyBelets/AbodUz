@@ -3,108 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UBDOZ — Админка</title>
+  <title>UBDOZ — Admin</title>
   <link rel="stylesheet" href="css/admin.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
 </head>
 <body>
-  <!-- ============================================================ -->
-  <!-- AUTH SCREEN -->
-  <!-- ============================================================ -->
+  <!-- AUTH -->
   <div id="auth-screen" class="auth-screen">
     <div class="auth-card">
+      <div class="lang-switcher" id="auth-lang-switcher" style="justify-content:center;margin-bottom:16px"></div>
       <div class="auth-logo">U</div>
 
-      <!-- LOGIN FORM -->
       <div id="login-form">
-        <h1 class="auth-title">Вход в UBDOZ</h1>
-        <p class="auth-subtitle">Портал недвижимости Узбекистана</p>
-
+        <h1 class="auth-title" data-t="login_title"></h1>
+        <p class="auth-subtitle" data-t="app_tagline"></p>
         <div id="login-error" class="alert alert-error" style="display:none"></div>
-
         <div class="form-group">
-          <label class="form-label">Email <span class="required">*</span></label>
+          <label class="form-label"><span data-t="email"></span> <span class="required">*</span></label>
           <div class="input-icon">
             <svg class="icon"><use href="#icon-mail"/></svg>
             <input type="email" id="login-email" class="form-input" placeholder="admin@ubdoz.uz" />
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Пароль <span class="required">*</span></label>
+          <label class="form-label"><span data-t="password"></span> <span class="required">*</span></label>
           <div class="input-icon">
             <svg class="icon"><use href="#icon-lock"/></svg>
             <input type="password" id="login-password" class="form-input" placeholder="••••••••" />
           </div>
         </div>
-
-        <button class="btn btn-primary btn-lg btn-full" onclick="handleLogin()">Войти</button>
-
-        <p class="auth-switch">Нет аккаунта? <a href="#" onclick="showRegister(); return false">Зарегистрироваться</a></p>
-
-        <div class="auth-hint" id="login-hint">
-          Введите email и пароль вашего аккаунта UBDOZ
-        </div>
+        <button class="btn btn-primary btn-lg btn-full" onclick="handleLogin()" data-t="login"></button>
+        <p class="auth-switch"><span data-t="no_account"></span> <a href="#" onclick="showRegister(); return false" data-t="register"></a></p>
+        <div class="auth-hint" data-t="hint"></div>
       </div>
 
-      <!-- REGISTER FORM -->
       <div id="register-form" style="display:none">
-        <h1 class="auth-title">Регистрация</h1>
-        <p class="auth-subtitle" id="reg-step-label">Шаг 1 из 2</p>
-        <div class="progress-bar">
-          <div class="progress-fill" id="reg-progress" style="width:50%"></div>
-        </div>
-
+        <h1 class="auth-title" data-t="register_title"></h1>
+        <p class="auth-subtitle" id="reg-step-label"></p>
+        <div class="progress-bar"><div class="progress-fill" id="reg-progress" style="width:50%"></div></div>
         <div id="reg-error" class="alert alert-error" style="display:none"></div>
-
         <div id="reg-step-1">
           <div class="form-group">
-            <label class="form-label">Имя <span class="required">*</span></label>
-            <input type="text" id="reg-name" class="form-input" placeholder="Алишер Каримов" />
+            <label class="form-label"><span data-t="name"></span> <span class="required">*</span></label>
+            <input type="text" id="reg-name" class="form-input" />
           </div>
           <div class="form-group">
-            <label class="form-label">Email <span class="required">*</span></label>
-            <input type="email" id="reg-email" class="form-input" placeholder="alisher@mail.uz" />
+            <label class="form-label"><span data-t="email"></span> <span class="required">*</span></label>
+            <input type="email" id="reg-email" class="form-input" />
           </div>
           <div class="form-group">
-            <label class="form-label">Телефон</label>
-            <input type="tel" id="reg-phone" class="form-input" placeholder="+998 90 123 45 67" />
+            <label class="form-label" data-t="phone"></label>
+            <input type="tel" id="reg-phone" class="form-input" placeholder="+998" />
           </div>
           <div class="form-group">
-            <label class="form-label">Роль <span class="required">*</span></label>
+            <label class="form-label"><span data-t="role"></span> <span class="required">*</span></label>
             <select id="reg-role" class="form-select">
-              <option value="buyer">Покупатель — ищу недвижимость</option>
-              <option value="agent">Агент — размещаю объекты</option>
-              <option value="developer">Застройщик — продаю проекты</option>
+              <option value="buyer" data-t="buyer_desc"></option>
+              <option value="agent" data-t="agent_desc"></option>
+              <option value="developer" data-t="developer_desc"></option>
             </select>
           </div>
-          <button class="btn btn-primary btn-lg btn-full" onclick="regNextStep()">Далее</button>
+          <button class="btn btn-primary btn-lg btn-full" onclick="regNextStep()" data-t="next"></button>
         </div>
-
         <div id="reg-step-2" style="display:none">
           <div class="form-group">
-            <label class="form-label">Пароль <span class="required">*</span></label>
-            <input type="password" id="reg-password" class="form-input" placeholder="Минимум 8 символов" />
+            <label class="form-label"><span data-t="password"></span> <span class="required">*</span></label>
+            <input type="password" id="reg-password" class="form-input" />
           </div>
           <div class="form-group">
-            <label class="form-label">Подтвердите пароль <span class="required">*</span></label>
-            <input type="password" id="reg-confirm" class="form-input" placeholder="Повторите пароль" />
+            <label class="form-label"><span data-t="confirm_pass"></span> <span class="required">*</span></label>
+            <input type="password" id="reg-confirm" class="form-input" />
           </div>
           <div class="btn-row">
-            <button class="btn btn-outline" onclick="regPrevStep()">Назад</button>
-            <button class="btn btn-primary btn-lg" style="flex:2" onclick="handleRegister()">Создать аккаунт</button>
+            <button class="btn btn-outline" onclick="regPrevStep()" data-t="back"></button>
+            <button class="btn btn-primary btn-lg" style="flex:2" onclick="handleRegister()" data-t="register"></button>
           </div>
         </div>
-
-        <p class="auth-switch">Уже есть аккаунт? <a href="#" onclick="showLogin(); return false">Войти</a></p>
+        <p class="auth-switch"><span data-t="has_account"></span> <a href="#" onclick="showLogin(); return false" data-t="login"></a></p>
       </div>
     </div>
   </div>
 
-  <!-- ============================================================ -->
   <!-- ADMIN PANEL -->
-  <!-- ============================================================ -->
   <div id="admin-panel" style="display:none">
-    <!-- SIDEBAR -->
     <nav id="sidebar" class="sidebar">
       <div class="sidebar-header">
         <div class="sidebar-logo">U</div>
@@ -114,68 +95,36 @@
         </div>
         <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
       </div>
-
-      <div class="sidebar-nav">
-        <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
-          <span class="nav-icon">📊</span>
-          <span class="nav-label">Дашборд</span>
-        </button>
-        <button class="nav-item" data-page="moderation" onclick="navigate('moderation')">
-          <span class="nav-icon">🛡️</span>
-          <span class="nav-label">Модерация</span>
-          <span class="nav-badge" id="mod-count">4</span>
-        </button>
-        <button class="nav-item" data-page="users" onclick="navigate('users')">
-          <span class="nav-icon">👥</span>
-          <span class="nav-label">Пользователи</span>
-        </button>
-        <button class="nav-item" data-page="listings" onclick="navigate('listings')">
-          <span class="nav-icon">🏢</span>
-          <span class="nav-label">Объекты</span>
-        </button>
-        <button class="nav-item" data-page="wizard" onclick="navigate('wizard')">
-          <span class="nav-icon">➕</span>
-          <span class="nav-label">Добавить объект</span>
-        </button>
-        <button class="nav-item" data-page="settings" onclick="navigate('settings')">
-          <span class="nav-icon">⚙️</span>
-          <span class="nav-label">Настройки</span>
-        </button>
-      </div>
-
+      <div class="sidebar-nav" id="sidebar-nav"></div>
       <div class="sidebar-footer">
         <div class="sidebar-user">
           <div class="avatar" id="sidebar-avatar">A</div>
           <div class="sidebar-user-info">
             <div class="sidebar-user-name" id="sidebar-username">Admin</div>
-            <div class="sidebar-user-role" id="sidebar-userrole">Админ</div>
+            <div class="sidebar-user-role" id="sidebar-userrole">Admin</div>
           </div>
         </div>
         <button class="btn-logout" onclick="handleLogout()">
-          <span>🚪</span> <span class="nav-label">Выйти</span>
+          <span>🚪</span> <span class="nav-label" data-t="logout"></span>
         </button>
       </div>
     </nav>
 
-    <!-- MAIN CONTENT -->
     <main id="main-content" class="main-content">
-      <!-- Top bar -->
       <div class="topbar">
         <div class="topbar-url">🌐 ubdoz.unilayer.solutions/admin</div>
         <div class="topbar-right">
           <div class="lang-switcher" id="admin-lang-switcher"></div>
-          <button class="topbar-bell" id="topbar-bell">🔔<span class="bell-dot"></span></button>
+          <button class="topbar-bell">🔔<span class="bell-dot"></span></button>
           <div class="topbar-user">
             <div class="avatar-sm" id="topbar-avatar">A</div>
             <div>
               <div class="topbar-name" id="topbar-username">Admin</div>
-              <div class="topbar-role" id="topbar-userrole">Админ</div>
+              <div class="topbar-role" id="topbar-userrole">Admin</div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Pages -->
       <div id="page-dashboard" class="page active"></div>
       <div id="page-moderation" class="page"></div>
       <div id="page-users" class="page"></div>
@@ -185,29 +134,25 @@
     </main>
   </div>
 
-  <!-- ============================================================ -->
   <!-- MODAL -->
-  <!-- ============================================================ -->
   <div id="modal-overlay" class="modal-overlay" style="display:none" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3 id="modal-title">Modal</h3>
+        <h3 id="modal-title"></h3>
         <button class="modal-close" onclick="closeModal()">✕</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
-  <!-- SUCCESS OVERLAY -->
   <div id="success-overlay" class="modal-overlay" style="display:none">
     <div class="success-card">
       <div class="success-icon">✅</div>
-      <h2>Объект отправлен на модерацию!</h2>
-      <p>Вы получите уведомление на email о результате проверки.</p>
+      <h2 data-t="published"></h2>
+      <p data-t="published_desc"></p>
     </div>
   </div>
 
-  <!-- Hidden SVG Icons -->
   <svg style="display:none">
     <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
